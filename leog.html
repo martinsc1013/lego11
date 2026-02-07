@@ -1,0 +1,1492 @@
++    1 <!DOCTYPE html>
++    2 <html lang="zh-HK">
++    3 <head>
++    4 <meta charset="UTF-8">
++    5 <meta name="viewport" content="width=device-width, initial-scale=1.0">
++    6 <title>LEGO® 香港 | 砌出你嘅世界</title>
++    7 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@300;400;500;700;900&family=Fredoka:wght@400;500;600;700&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
++    8 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
++    9 <style>
++   10   :root {
++   11     --lego-red: #E3000B;
++   12     --lego-red-dark: #B80009;
++   13     --lego-yellow: #FFD500;
++   14     --lego-yellow-glow: #FFE44D;
++   15     --lego-blue: #006DB7;
++   16     --lego-green: #00852B;
++   17     --lego-orange: #F5801F;
++   18     --lego-black: #0D0D0D;
++   19 
++   20     --bg-primary: #FFFDF7;
++   21     --bg-secondary: #FEF9EC;
++   22     --bg-tertiary: #F8F2E4;
++   23     --text-primary: #1B1408;
++   24     --text-secondary: #6B5E4B;
++   25     --text-muted: #A09480;
++   26     --card-bg: #FFFFFF;
++   27     --card-border: rgba(0,0,0,0.04);
++   28     --card-shadow: 0 2px 8px rgba(0,0,0,0.04), 0 12px 40px rgba(0,0,0,0.06);
++   29     --card-hover-shadow: 0 4px 12px rgba(0,0,0,0.06), 0 20px 60px rgba(0,0,0,0.1);
++   30     --input-bg: #FFFFFF;
++   31     --input-border: #E4DBC8;
++   32     --divider: #EDE4D2;
++   33     --badge-bg: #FFF3D6;
++   34     --badge-text: #8B6914;
++   35     --tag-bg: rgba(227,0,11,0.08);
++   36     --tag-text: #C4000A;
++   37     --overlay-bg: rgba(255,253,247,0.92);
++   38   }
++   39 
++   40   html.dark {
++   41     --bg-primary: #100E08;
++   42     --bg-secondary: #171410;
++   43     --bg-tertiary: #1E1A14;
++   44     --text-primary: #F2EBDD;
++   45     --text-secondary: #9A8E7A;
++   46     --text-muted: #665C4A;
++   47     --card-bg: #1C1810;
++   48     --card-border: rgba(255,255,255,0.04);
++   49     --card-shadow: 0 2px 8px rgba(0,0,0,0.2), 0 12px 40px rgba(0,0,0,0.3);
++   50     --card-hover-shadow: 0 4px 12px rgba(0,0,0,0.3), 0 20px 60px rgba(0,0,0,0.4);
++   51     --input-bg: #1C1810;
++   52     --input-border: #2E2A20;
++   53     --divider: #2A2418;
++   54     --badge-bg: #2A2210;
++   55     --badge-text: #C4A030;
++   56     --tag-bg: rgba(227,0,11,0.12);
++   57     --tag-text: #FF6B6B;
++   58     --overlay-bg: rgba(16,14,8,0.94);
++   59   }
++   60 
++   61   * { margin: 0; padding: 0; box-sizing: border-box; }
++   62 
++   63   body {
++   64     font-family: 'Noto Sans HK', sans-serif;
++   65     background: var(--bg-primary);
++   66     color: var(--text-primary);
++   67     overflow-x: hidden;
++   68     -webkit-font-smoothing: antialiased;
++   69     line-height: 1.6;
++   70   }
++   71 
++   72   /* ===== SCROLLBAR ===== */
++   73   ::-webkit-scrollbar { width: 6px; }
++   74   ::-webkit-scrollbar-track { background: transparent; }
++   75   ::-webkit-scrollbar-thumb { background: var(--lego-red); border-radius: 3px; }
++   76 
++   77   /* ===== NAVBAR ===== */
++   78   .navbar {
++   79     position: fixed;
++   80     top: 0; left: 0; right: 0;
++   81     z-index: 1000;
++   82     height: 68px;
++   83     display: flex;
++   84     align-items: center;
++   85     justify-content: center;
++   86     background: transparent;
++   87     transition: all 0.4s cubic-bezier(.4,0,.2,1);
++   88     padding: 0 28px;
++   89   }
++   90   .navbar.scrolled {
++   91     height: 58px;
++   92     background: var(--overlay-bg);
++   93     backdrop-filter: blur(20px) saturate(1.4);
++   94     -webkit-backdrop-filter: blur(20px) saturate(1.4);
++   95     box-shadow: 0 1px 0 var(--divider);
++   96   }
++   97   .nav-inner {
++   98     max-width: 1200px;
++   99     width: 100%;
++  100     display: flex;
++  101     align-items: center;
++  102     justify-content: space-between;
++  103   }
++  104   .nav-logo {
++  105     display: flex;
++  106     align-items: center;
++  107     gap: 3px;
++  108   }
++  109   .lego-block-logo {
++  110     width: 42px;
++  111     height: 28px;
++  112     background: var(--lego-red);
++  113     border-radius: 6px;
++  114     display: flex;
++  115     align-items: center;
++  116     justify-content: center;
++  117     position: relative;
++  118     box-shadow: 0 2px 0 var(--lego-red-dark);
++  119   }
++  120   .lego-block-logo::before {
++  121     content: '';
++  122     position: absolute;
++  123     top: -5px;
++  124     left: 8px;
++  125     width: 8px;
++  126     height: 6px;
++  127     background: var(--lego-red);
++  128     border-radius: 50%;
++  129     box-shadow: 16px 0 0 var(--lego-red);
++  130   }
++  131   .lego-block-logo span {
++  132     font-family: 'Fredoka', sans-serif;
++  133     font-weight: 700;
++  134     font-size: 13px;
++  135     color: var(--lego-yellow);
++  136     letter-spacing: 2px;
++  137   }
++  138   .nav-hk {
++  139     font-family: 'Outfit', sans-serif;
++  140     font-size: 10px;
++  141     font-weight: 800;
++  142     color: var(--lego-yellow);
++  143     background: var(--lego-red);
++  144     padding: 2px 6px;
++  145     border-radius: 4px;
++  146     letter-spacing: 1.5px;
++  147     margin-left: 8px;
++  148   }
++  149   .navbar:not(.scrolled) .nav-hk,
++  150   .navbar:not(.scrolled) .nav-links a { color: white; }
++  151   .navbar:not(.scrolled) .nav-hk { background: rgba(255,255,255,0.2); color: var(--lego-yellow); }
++  152 
++  153   .nav-links {
++  154     display: flex;
++  155     gap: 32px;
++  156     list-style: none;
++  157     align-items: center;
++  158   }
++  159   .nav-links a {
++  160     color: var(--text-primary);
++  161     text-decoration: none;
++  162     font-size: 13px;
++  163     font-weight: 500;
++  164     letter-spacing: 0.3px;
++  165     transition: color 0.2s;
++  166   }
++  167   .nav-links a:hover { color: var(--lego-red); }
++  168 
++  169   .nav-cart {
++  170     position: relative;
++  171     background: none;
++  172     border: none;
++  173     cursor: pointer;
++  174     font-size: 18px;
++  175     color: var(--text-primary);
++  176     transition: color 0.2s;
++  177     padding: 4px;
++  178   }
++  179   .navbar:not(.scrolled) .nav-cart { color: white; }
++  180   .nav-cart:hover { color: var(--lego-red); }
++  181   .nav-cart .badge {
++  182     position: absolute;
++  183     top: -4px;
++  184     right: -6px;
++  185     width: 16px;
++  186     height: 16px;
++  187     background: var(--lego-red);
++  188     color: white;
++  189     font-size: 9px;
++  190     font-weight: 700;
++  191     border-radius: 50%;
++  192     display: flex;
++  193     align-items: center;
++  194     justify-content: center;
++  195   }
++  196 
++  197   .mobile-menu-btn {
++  198     display: none;
++  199     background: none;
++  200     border: none;
++  201     font-size: 20px;
++  202     cursor: pointer;
++  203     color: var(--text-primary);
++  204     padding: 4px;
++  205   }
++  206   .navbar:not(.scrolled) .mobile-menu-btn { color: white; }
++  207 
++  208   /* ===== HERO ===== */
++  209   .hero {
++  210     min-height: 100vh;
++  211     display: flex;
++  212     align-items: center;
++  213     justify-content: center;
++  214     position: relative;
++  215     overflow: hidden;
++  216     background: linear-gradient(160deg, #D40008 0%, #E3000B 30%, #F02020 60%, #C40008 100%);
++  217   }
++  218   .hero-noise {
++  219     position: absolute;
++  220     inset: 0;
++  221     opacity: 0.03;
++  222     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
++  223     background-size: 200px;
++  224     pointer-events: none;
++  225   }
++  226 
++  227   .hero-studs {
++  228     position: absolute;
++  229     inset: 0;
++  230     pointer-events: none;
++  231     opacity: 0.06;
++  232     background-image: radial-gradient(circle 6px at center, rgba(255,255,255,0.8) 0%, transparent 100%);
++  233     background-size: 32px 32px;
++  234   }
++  235 
++  236   .hero-shapes {
++  237     position: absolute;
++  238     inset: 0;
++  239     pointer-events: none;
++  240     overflow: hidden;
++  241   }
++  242   .h-shape {
++  243     position: absolute;
++  244     border-radius: 8px;
++  245     opacity: 0;
++  246     animation: shapeFloat 22s infinite ease-in-out;
++  247   }
++  248   .h-shape::after {
++  249     content: '';
++  250     position: absolute;
++  251     top: -5px;
++  252     border-radius: 50%;
++  253     background: inherit;
++  254     filter: brightness(1.2);
++  255   }
++  256   .h-shape:nth-child(1) { width: 72px; height: 36px; background: var(--lego-yellow); top: 12%; left: 6%; animation-delay: 0s; }
++  257   .h-shape:nth-child(1)::after { left: 12px; width: 10px; height: 6px; box-shadow: 20px 0 0 var(--lego-yellow); filter: brightness(1.2); }
++  258   .h-shape:nth-child(2) { width: 56px; height: 28px; background: var(--lego-blue); top: 60%; right: 8%; animation-delay: -4s; }
++  259   .h-shape:nth-child(2)::after { left: 10px; width: 8px; height: 5px; box-shadow: 16px 0 0 var(--lego-blue); filter: brightness(1.2); }
++  260   .h-shape:nth-child(3) { width: 88px; height: 44px; background: var(--lego-green); bottom: 18%; left: 10%; animation-delay: -9s; }
++  261   .h-shape:nth-child(3)::after { left: 14px; width: 10px; height: 6px; box-shadow: 20px 0 0 var(--lego-green), 40px 0 0 var(--lego-green); filter: brightness(1.2); }
++  262   .h-shape:nth-child(4) { width: 48px; height: 24px; background: var(--lego-orange); top: 28%; right: 14%; animation-delay: -14s; }
++  263   .h-shape:nth-child(4)::after { left: 8px; width: 8px; height: 5px; box-shadow: 14px 0 0 var(--lego-orange); filter: brightness(1.2); }
++  264   .h-shape:nth-child(5) { width: 64px; height: 32px; background: white; top: 72%; left: 50%; animation-delay: -7s; }
++  265   .h-shape:nth-child(5)::after { left: 10px; width: 9px; height: 5px; box-shadow: 18px 0 0 white; filter: brightness(1); }
++  266   .h-shape:nth-child(6) { width: 40px; height: 40px; background: var(--lego-yellow); top: 44%; left: 80%; animation-delay: -17s; border-radius: 6px; }
++  267   .h-shape:nth-child(6)::after { left: 50%; transform: translateX(-50%); width: 10px; height: 6px; }
++  268 
++  269   @keyframes shapeFloat {
++  270     0% { opacity: 0; transform: translateY(30px) rotate(-8deg); }
++  271     8% { opacity: 0.15; }
++  272     50% { transform: translateY(-20px) rotate(6deg); }
++  273     92% { opacity: 0.15; }
++  274     100% { opacity: 0; transform: translateY(30px) rotate(-8deg); }
++  275   }
++  276 
++  277   .hero-content {
++  278     position: relative;
++  279     z-index: 2;
++  280     text-align: center;
++  281     padding: 100px 24px 80px;
++  282     max-width: 780px;
++  283   }
++  284   .hero-pill {
++  285     display: inline-flex;
++  286     align-items: center;
++  287     gap: 8px;
++  288     background: rgba(255,213,0,0.18);
++  289     border: 1px solid rgba(255,213,0,0.3);
++  290     backdrop-filter: blur(8px);
++  291     color: var(--lego-yellow);
++  292     font-weight: 600;
++  293     font-size: 13px;
++  294     padding: 8px 20px;
++  295     border-radius: 100px;
++  296     margin-bottom: 28px;
++  297     animation: heroFade 0.7s ease-out 0.2s both;
++  298   }
++  299   .hero-pill .dot {
++  300     width: 6px;
++  301     height: 6px;
++  302     background: var(--lego-yellow);
++  303     border-radius: 50%;
++  304     animation: pulse 2s infinite;
++  305   }
++  306   @keyframes pulse {
++  307     0%, 100% { opacity: 1; transform: scale(1); }
++  308     50% { opacity: 0.5; transform: scale(0.7); }
++  309   }
++  310 
++  311   .hero h1 {
++  312     font-family: 'Outfit', sans-serif;
++  313     font-weight: 900;
++  314     font-size: clamp(44px, 9vw, 80px);
++  315     color: white;
++  316     line-height: 1.08;
++  317     margin-bottom: 24px;
++  318     letter-spacing: -1px;
++  319     animation: heroFade 0.7s ease-out 0.35s both;
++  320   }
++  321   .hero h1 .accent {
++  322     color: var(--lego-yellow);
++  323     position: relative;
++  324     display: inline-block;
++  325   }
++  326   .hero h1 .accent::after {
++  327     content: '';
++  328     position: absolute;
++  329     bottom: 4px;
++  330     left: 0;
++  331     width: 100%;
++  332     height: 6px;
++  333     background: var(--lego-yellow);
++  334     opacity: 0.3;
++  335     border-radius: 3px;
++  336   }
++  337 
++  338   .hero p {
++  339     font-size: clamp(15px, 2.2vw, 19px);
++  340     color: rgba(255,255,255,0.82);
++  341     line-height: 1.8;
++  342     margin-bottom: 40px;
++  343     font-weight: 300;
++  344     max-width: 540px;
++  345     margin-left: auto;
++  346     margin-right: auto;
++  347     animation: heroFade 0.7s ease-out 0.5s both;
++  348   }
++  349 
++  350   .hero-actions {
++  351     display: flex;
++  352     gap: 14px;
++  353     justify-content: center;
++  354     flex-wrap: wrap;
++  355     animation: heroFade 0.7s ease-out 0.65s both;
++  356   }
++  357 
++  358   @keyframes heroFade {
++  359     from { opacity: 0; transform: translateY(24px); }
++  360     to { opacity: 1; transform: translateY(0); }
++  361   }
++  362 
++  363   .btn {
++  364     display: inline-flex;
++  365     align-items: center;
++  366     gap: 8px;
++  367     font-family: 'Noto Sans HK', sans-serif;
++  368     font-weight: 700;
++  369     font-size: 15px;
++  370     padding: 15px 30px;
++  371     border: none;
++  372     border-radius: 12px;
++  373     cursor: pointer;
++  374     transition: all 0.25s cubic-bezier(.4,0,.2,1);
++  375     text-decoration: none;
++  376     letter-spacing: 0.2px;
++  377   }
++  378   .btn-yellow {
++  379     background: var(--lego-yellow);
++  380     color: var(--lego-black);
++  381     box-shadow: 0 4px 0 #C4A800, 0 8px 24px rgba(0,0,0,0.15);
++  382   }
++  383   .btn-yellow:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #C4A800, 0 12px 32px rgba(0,0,0,0.2); }
++  384   .btn-yellow:active { transform: translateY(2px); box-shadow: 0 2px 0 #C4A800; }
++  385 
++  386   .btn-glass {
++  387     background: rgba(255,255,255,0.1);
++  388     color: white;
++  389     border: 1.5px solid rgba(255,255,255,0.25);
++  390     backdrop-filter: blur(8px);
++  391   }
++  392   .btn-glass:hover { background: rgba(255,255,255,0.18); border-color: rgba(255,255,255,0.4); }
++  393 
++  394   .btn-red {
++  395     background: var(--lego-red);
++  396     color: white;
++  397     box-shadow: 0 4px 0 #A80008, 0 8px 24px rgba(227,0,11,0.25);
++  398   }
++  399   .btn-red:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #A80008, 0 12px 32px rgba(227,0,11,0.3); }
++  400   .btn-red:active { transform: translateY(2px); box-shadow: 0 2px 0 #A80008; }
++  401 
++  402   .btn-dark {
++  403     background: var(--text-primary);
++  404     color: var(--bg-primary);
++  405     box-shadow: 0 4px 0 rgba(0,0,0,0.3);
++  406   }
++  407   html.dark .btn-dark { background: var(--lego-yellow); color: var(--lego-black); }
++  408   .btn-dark:hover { transform: translateY(-2px); }
++  409   .btn-dark:active { transform: translateY(2px); }
++  410 
++  411   .hero-scroll {
++  412     position: absolute;
++  413     bottom: 28px;
++  414     left: 50%;
++  415     transform: translateX(-50%);
++  416     z-index: 2;
++  417     width: 28px;
++  418     height: 44px;
++  419     border: 2px solid rgba(255,255,255,0.3);
++  420     border-radius: 14px;
++  421     display: flex;
++  422     align-items: flex-start;
++  423     justify-content: center;
++  424     padding-top: 8px;
++  425   }
++  426   .hero-scroll .scroll-dot {
++  427     width: 4px;
++  428     height: 8px;
++  429     background: rgba(255,255,255,0.7);
++  430     border-radius: 2px;
++  431     animation: scrollDot 1.8s infinite;
++  432   }
++  433   @keyframes scrollDot {
++  434     0% { opacity: 1; transform: translateY(0); }
++  435     100% { opacity: 0; transform: translateY(16px); }
++  436   }
++  437 
++  438   /* ===== MARQUEE ===== */
++  439   .marquee-bar {
++  440     background: var(--lego-yellow);
++  441     padding: 12px 0;
++  442     overflow: hidden;
++  443     white-space: nowrap;
++  444     position: relative;
++  445   }
++  446   .marquee-track {
++  447     display: inline-flex;
++  448     animation: marquee 30s linear infinite;
++  449   }
++  450   .marquee-item {
++  451     display: inline-flex;
++  452     align-items: center;
++  453     gap: 8px;
++  454     font-family: 'Outfit', sans-serif;
++  455     font-weight: 700;
++  456     font-size: 13px;
++  457     color: var(--lego-black);
++  458     padding: 0 28px;
++  459     letter-spacing: 0.5px;
++  460     text-transform: uppercase;
++  461   }
++  462   .marquee-item .sep {
++  463     width: 5px;
++  464     height: 5px;
++  465     background: var(--lego-red);
++  466     border-radius: 50%;
++  467   }
++  468   @keyframes marquee {
++  469     0% { transform: translateX(0); }
++  470     100% { transform: translateX(-50%); }
++  471   }
++  472 
++  473   /* ===== SECTIONS COMMON ===== */
++  474   section { position: relative; padding: 100px 24px; }
++  475   .section-inner { max-width: 1100px; margin: 0 auto; }
++  476   .section-tag {
++  477     display: inline-flex;
++  478     align-items: center;
++  479     gap: 6px;
++  480     font-size: 11px;
++  481     font-weight: 700;
++  482     color: var(--tag-text);
++  483     letter-spacing: 1.5px;
++  484     text-transform: uppercase;
++  485     margin-bottom: 14px;
++  486     background: var(--tag-bg);
++  487     padding: 6px 14px;
++  488     border-radius: 6px;
++  489   }
++  490   .section-heading {
++  491     font-family: 'Outfit', sans-serif;
++  492     font-weight: 800;
++  493     font-size: clamp(28px, 5vw, 44px);
++  494     line-height: 1.15;
++  495     margin-bottom: 14px;
++  496     letter-spacing: -0.5px;
++  497   }
++  498   .section-sub {
++  499     font-size: 15px;
++  500     color: var(--text-secondary);
++  501     line-height: 1.8;
++  502     max-width: 520px;
++  503     margin-bottom: 48px;
++  504   }
++  505   .section-sub.center { margin-left: auto; margin-right: auto; }
++  506 
++  507   /* ===== CATEGORIES ===== */
++  508   .cat-section { background: var(--bg-primary); }
++  509   .cat-grid {
++  510     display: grid;
++  511     grid-template-columns: repeat(4, 1fr);
++  512     gap: 16px;
++  513   }
++  514   .cat-card {
++  515     background: var(--card-bg);
++  516     border: 1px solid var(--card-border);
++  517     border-radius: 18px;
++  518     overflow: hidden;
++  519     box-shadow: var(--card-shadow);
++  520     transition: all 0.35s cubic-bezier(.4,0,.2,1);
++  521     cursor: pointer;
++  522   }
++  523   .cat-card:hover { transform: translateY(-6px); box-shadow: var(--card-hover-shadow); }
++  524 
++  525   .cat-thumb {
++  526     height: 150px;
++  527     display: flex;
++  528     align-items: center;
++  529     justify-content: center;
++  530     position: relative;
++  531     overflow: hidden;
++  532   }
++  533   .cat-thumb .brick-grid {
++  534     display: grid;
++  535     gap: 3px;
++  536     grid-template-columns: repeat(3, 1fr);
++  537     transform: perspective(500px) rotateX(12deg) rotateY(-6deg);
++  538     transition: transform 0.4s;
++  539   }
++  540   .cat-card:hover .brick-grid {
++  541     transform: perspective(500px) rotateX(4deg) rotateY(0deg) scale(1.08);
++  542   }
++  543   .brick-sm {
++  544     width: 26px;
++  545     height: 15px;
++  546     border-radius: 3px;
++  547     position: relative;
++  548     box-shadow: inset 0 -2px 0 rgba(0,0,0,0.12);
++  549   }
++  550   .brick-sm::after {
++  551     content: '';
++  552     position: absolute;
++  553     top: -4px;
++  554     left: 50%;
++  555     transform: translateX(-50%);
++  556     width: 7px;
++  557     height: 4px;
++  558     border-radius: 50%;
++  559     background: inherit;
++  560     filter: brightness(1.15);
++  561   }
++  562   .cat-badge {
++  563     position: absolute;
++  564     top: 10px;
++  565     right: 10px;
++  566     font-family: 'Outfit', sans-serif;
++  567     font-weight: 700;
++  568     font-size: 10px;
++  569     background: var(--lego-black);
++  570     color: white;
++  571     padding: 3px 8px;
++  572     border-radius: 6px;
++  573     letter-spacing: 0.5px;
++  574   }
++  575   html.dark .cat-badge { background: rgba(255,255,255,0.15); }
++  576 
++  577   .cat-body { padding: 18px 16px; }
++  578   .cat-body h3 {
++  579     font-family: 'Outfit', sans-serif;
++  580     font-weight: 700;
++  581     font-size: 16px;
++  582     margin-bottom: 4px;
++  583     letter-spacing: -0.2px;
++  584   }
++  585   .cat-body p {
++  586     font-size: 12px;
++  587     color: var(--text-muted);
++  588     line-height: 1.6;
++  589   }
++  590 
++  591   /* ===== FEATURED ===== */
++  592   .feat-section { background: var(--bg-secondary); }
++  593   .feat-grid {
++  594     display: grid;
++  595     grid-template-columns: 1fr 1fr;
++  596     gap: 48px;
++  597     align-items: center;
++  598   }
++  599   .feat-visual {
++  600     position: relative;
++  601     display: flex;
++  602     align-items: center;
++  603     justify-content: center;
++  604     padding: 32px;
++  605     min-height: 380px;
++  606   }
++  607   .feat-visual-bg {
++  608     position: absolute;
++  609     inset: 0;
++  610     background: linear-gradient(145deg, rgba(227,0,11,0.06), rgba(255,213,0,0.08));
++  611     border-radius: 24px;
++  612     border: 1px solid var(--card-border);
++  613   }
++  614   html.dark .feat-visual-bg { background: linear-gradient(145deg, rgba(227,0,11,0.08), rgba(255,213,0,0.05)); }
++  615 
++  616   .skyline-build {
++  617     position: relative;
++  618     z-index: 1;
++  619     width: 280px;
++  620     height: 300px;
++  621   }
++  622   .sky-layer {
++  623     position: absolute;
++  624     left: 50%;
++  625     transform: translateX(-50%);
++  626     display: flex;
++  627     gap: 2px;
++  628     opacity: 0;
++  629     animation: skyBuild 0.6s ease-out forwards;
++  630   }
++  631   .sky-brick {
++  632     border-radius: 3px;
++  633     position: relative;
++  634     box-shadow: inset 0 -2px 0 rgba(0,0,0,0.1);
++  635   }
++  636   .sky-brick::after {
++  637     content: '';
++  638     position: absolute;
++  639     top: -4px;
++  640     left: 50%;
++  641     transform: translateX(-50%);
++  642     width: 8px;
++  643     height: 5px;
++  644     border-radius: 50%;
++  645     background: inherit;
++  646     filter: brightness(1.15);
++  647   }
++  648 
++  649   @keyframes skyBuild {
++  650     from { opacity: 0; transform: translateX(-50%) translateY(-30px); }
++  651     to { opacity: 1; transform: translateX(-50%) translateY(0); }
++  652   }
++  653 
++  654   .feat-tag {
++  655     display: inline-flex;
++  656     align-items: center;
++  657     gap: 6px;
++  658     background: var(--badge-bg);
++  659     color: var(--badge-text);
++  660     font-size: 12px;
++  661     font-weight: 600;
++  662     padding: 5px 12px;
++  663     border-radius: 6px;
++  664     margin-bottom: 16px;
++  665   }
++  666   .feat-info .section-heading { margin-bottom: 12px; }
++  667   .feat-price {
++  668     display: flex;
++  669     align-items: baseline;
++  670     gap: 12px;
++  671     margin: 20px 0;
++  672   }
++  673   .feat-price .now {
++  674     font-family: 'Outfit', sans-serif;
++  675     font-weight: 800;
++  676     font-size: 38px;
++  677     color: var(--lego-red);
++  678     letter-spacing: -1px;
++  679   }
++  680   .feat-price .was {
++  681     font-size: 16px;
++  682     color: var(--text-muted);
++  683     text-decoration: line-through;
++  684   }
++  685   .feat-price .save {
++  686     font-size: 12px;
++  687     font-weight: 700;
++  688     color: var(--lego-green);
++  689     background: rgba(0,133,43,0.1);
++  690     padding: 3px 10px;
++  691     border-radius: 6px;
++  692   }
++  693 
++  694   .feat-specs {
++  695     list-style: none;
++  696     margin: 24px 0 28px;
++  697     display: flex;
++  698     flex-direction: column;
++  699     gap: 12px;
++  700   }
++  701   .feat-specs li {
++  702     display: flex;
++  703     align-items: flex-start;
++  704     gap: 10px;
++  705     font-size: 14px;
++  706     color: var(--text-secondary);
++  707     line-height: 1.5;
++  708   }
++  709   .feat-specs li i {
++  710     color: var(--lego-green);
++  711     margin-top: 3px;
++  712     font-size: 12px;
++  713     flex-shrink: 0;
++  714   }
++  715 
++  716   /* ===== PERKS ===== */
++  717   .perks-bar {
++  718     background: var(--bg-tertiary);
++  719     padding: 48px 24px;
++  720     border-top: 1px solid var(--divider);
++  721     border-bottom: 1px solid var(--divider);
++  722   }
++  723   .perks-grid {
++  724     max-width: 1100px;
++  725     margin: 0 auto;
++  726     display: grid;
++  727     grid-template-columns: repeat(4, 1fr);
++  728     gap: 24px;
++  729     text-align: center;
++  730   }
++  731   .perk-item {
++  732     display: flex;
++  733     flex-direction: column;
++  734     align-items: center;
++  735     gap: 10px;
++  736   }
++  737   .perk-icon {
++  738     width: 48px;
++  739     height: 48px;
++  740     border-radius: 14px;
++  741     display: flex;
++  742     align-items: center;
++  743     justify-content: center;
++  744     font-size: 20px;
++  745   }
++  746   .perk-item h4 {
++  747     font-family: 'Outfit', sans-serif;
++  748     font-weight: 700;
++  749     font-size: 14px;
++  750   }
++  751   .perk-item p {
++  752     font-size: 12px;
++  753     color: var(--text-muted);
++  754     line-height: 1.5;
++  755   }
++  756 
++  757   /* ===== STATS ===== */
++  758   .stats-section {
++  759     background: linear-gradient(150deg, #004A7C 0%, #006DB7 50%, #0085D9 100%);
++  760     padding: 72px 24px;
++  761     text-align: center;
++  762     position: relative;
++  763     overflow: hidden;
++  764   }
++  765   .stats-section .hero-studs { opacity: 0.05; }
++  766   .stats-grid {
++  767     max-width: 900px;
++  768     margin: 0 auto;
++  769     display: grid;
++  770     grid-template-columns: repeat(4, 1fr);
++  771     gap: 32px;
++  772   }
++  773   .stat-val {
++  774     font-family: 'Outfit', sans-serif;
++  775     font-weight: 900;
++  776     font-size: clamp(36px, 6vw, 56px);
++  777     color: var(--lego-yellow);
++  778     line-height: 1;
++  779     margin-bottom: 6px;
++  780     letter-spacing: -1px;
++  781   }
++  782   .stat-lbl {
++  783     font-size: 13px;
++  784     color: rgba(255,255,255,0.7);
++  785     font-weight: 300;
++  786   }
++  787 
++  788   /* ===== EXPERIENCES ===== */
++  789   .exp-section { background: var(--bg-primary); }
++  790   .exp-grid {
++  791     display: grid;
++  792     grid-template-columns: repeat(3, 1fr);
++  793     gap: 20px;
++  794   }
++  795   .exp-card {
++  796     background: var(--card-bg);
++  797     border: 1px solid var(--card-border);
++  798     border-radius: 18px;
++  799     padding: 32px 24px;
++  800     box-shadow: var(--card-shadow);
++  801     transition: all 0.3s;
++  802     position: relative;
++  803     overflow: hidden;
++  804   }
++  805   .exp-card::before {
++  806     content: '';
++  807     position: absolute;
++  808     top: 0;
++  809     left: 0;
++  810     right: 0;
++  811     height: 3px;
++  812     background: var(--accent);
++  813     transform: scaleX(0);
++  814     transform-origin: left;
++  815     transition: transform 0.35s;
++  816   }
++  817   .exp-card:hover::before { transform: scaleX(1); }
++  818   .exp-card:hover { transform: translateY(-4px); box-shadow: var(--card-hover-shadow); }
++  819 
++  820   .exp-card .icon-wrap {
++  821     width: 52px;
++  822     height: 52px;
++  823     border-radius: 14px;
++  824     display: flex;
++  825     align-items: center;
++  826     justify-content: center;
++  827     font-size: 22px;
++  828     margin-bottom: 18px;
++  829   }
++  830   .exp-card h3 {
++  831     font-family: 'Outfit', sans-serif;
++  832     font-weight: 700;
++  833     font-size: 18px;
++  834     margin-bottom: 8px;
++  835   }
++  836   .exp-card p {
++  837     font-size: 13px;
++  838     color: var(--text-secondary);
++  839     line-height: 1.7;
++  840   }
++  841 
++  842   /* ===== PROMO ===== */
++  843   .promo-section {
++  844     background: var(--lego-yellow);
++  845     padding: 56px 24px;
++  846     text-align: center;
++  847     position: relative;
++  848     overflow: hidden;
++  849   }
++  850   .promo-section .hero-studs {
++  851     opacity: 0.06;
++  852     background-image: radial-gradient(circle 5px, rgba(0,0,0,0.5) 0%, transparent 100%);
++  853     background-size: 28px 28px;
++  854   }
++  855   .promo-inner {
++  856     position: relative;
++  857     z-index: 1;
++  858     max-width: 600px;
++  859     margin: 0 auto;
++  860   }
++  861   .promo-section h2 {
++  862     font-family: 'Outfit', sans-serif;
++  863     font-weight: 900;
++  864     font-size: clamp(24px, 4.5vw, 38px);
++  865     color: var(--lego-black);
++  866     margin-bottom: 10px;
++  867     letter-spacing: -0.5px;
++  868   }
++  869   .promo-section p {
++  870     font-size: 15px;
++  871     color: rgba(13,13,13,0.65);
++  872     margin-bottom: 28px;
++  873     line-height: 1.7;
++  874   }
++  875 
++  876   /* ===== NEWSLETTER ===== */
++  877   .news-section { background: var(--bg-secondary); }
++  878   .news-box {
++  879     max-width: 520px;
++  880     margin: 0 auto;
++  881     text-align: center;
++  882   }
++  883   .news-form {
++  884     display: flex;
++  885     gap: 10px;
++  886     margin-top: 24px;
++  887   }
++  888   .news-form input {
++  889     flex: 1;
++  890     padding: 15px 18px;
++  891     border: 1.5px solid var(--input-border);
++  892     border-radius: 12px;
++  893     background: var(--input-bg);
++  894     color: var(--text-primary);
++  895     font-size: 16px;
++  896     font-family: 'Noto Sans HK', sans-serif;
++  897     outline: none;
++  898     transition: border-color 0.2s, box-shadow 0.2s;
++  899   }
++  900   .news-form input:focus {
++  901     border-color: var(--lego-red);
++  902     box-shadow: 0 0 0 3px rgba(227,0,11,0.08);
++  903   }
++  904   .news-form input::placeholder { color: var(--text-muted); }
++  905 
++  906   /* ===== FOOTER ===== */
++  907   .site-footer {
++  908     background: var(--lego-black);
++  909     color: #999;
++  910     padding: 64px 24px 32px;
++  911   }
++  912   html.dark .site-footer { background: #080604; }
++  913 
++  914   .footer-top {
++  915     max-width: 1100px;
++  916     margin: 0 auto;
++  917     display: grid;
++  918     grid-template-columns: 1.5fr repeat(3, 1fr);
++  919     gap: 48px;
++  920     margin-bottom: 48px;
++  921   }
++  922   .footer-brand .lego-wordmark-footer {
++  923     font-family: 'Fredoka', sans-serif;
++  924     font-weight: 700;
++  925     font-size: 24px;
++  926     color: var(--lego-yellow);
++  927     letter-spacing: 3px;
++  928     margin-bottom: 14px;
++  929     display: block;
++  930   }
++  931   .footer-brand p {
++  932     font-size: 13px;
++  933     line-height: 1.8;
++  934     color: #777;
++  935     max-width: 260px;
++  936   }
++  937   .footer-col h5 {
++  938     font-family: 'Outfit', sans-serif;
++  939     color: white;
++  940     font-size: 13px;
++  941     font-weight: 700;
++  942     text-transform: uppercase;
++  943     letter-spacing: 1px;
++  944     margin-bottom: 18px;
++  945   }
++  946   .footer-col ul { list-style: none; }
++  947   .footer-col ul li { margin-bottom: 10px; }
++  948   .footer-col ul li a {
++  949     color: #888;
++  950     text-decoration: none;
++  951     font-size: 13px;
++  952     transition: color 0.2s;
++  953   }
++  954   .footer-col ul li a:hover { color: var(--lego-yellow); }
++  955 
++  956   .footer-bottom {
++  957     max-width: 1100px;
++  958     margin: 0 auto;
++  959     padding-top: 28px;
++  960     border-top: 1px solid rgba(255,255,255,0.06);
++  961     display: flex;
++  962     flex-wrap: wrap;
++  963     justify-content: space-between;
++  964     align-items: center;
++  965     gap: 16px;
++  966     font-size: 11px;
++  967     color: #666;
++  968   }
++  969   .footer-socials {
++  970     display: flex;
++  971     gap: 16px;
++  972   }
++  973   .footer-socials a {
++  974     color: #777;
++  975     font-size: 16px;
++  976     transition: color 0.2s;
++  977   }
++  978   .footer-socials a:hover { color: var(--lego-yellow); }
++  979 
++  980   /* ===== MOBILE DRAWER ===== */
++  981   .m-overlay {
++  982     position: fixed;
++  983     inset: 0;
++  984     background: rgba(0,0,0,0.5);
++  985     z-index: 1100;
++  986     opacity: 0;
++  987     pointer-events: none;
++  988     transition: opacity 0.35s;
++  989     backdrop-filter: blur(4px);
++  990   }
++  991   .m-overlay.active { opacity: 1; pointer-events: all; }
++  992 
++  993   .m-drawer {
++  994     position: fixed;
++  995     top: 0; right: -300px;
++  996     width: 280px;
++  997     height: 100vh;
++  998     background: var(--card-bg);
++  999     z-index: 1200;
++ 1000     padding: 80px 28px 28px;
++ 1001     transition: right 0.4s cubic-bezier(.4,0,.2,1);
++ 1002     box-shadow: -8px 0 40px rgba(0,0,0,0.15);
++ 1003   }
++ 1004   .m-drawer.open { right: 0; }
++ 1005   .m-drawer-close {
++ 1006     position: absolute;
++ 1007     top: 20px;
++ 1008     right: 20px;
++ 1009     background: none;
++ 1010     border: none;
++ 1011     color: var(--text-primary);
++ 1012     font-size: 22px;
++ 1013     cursor: pointer;
++ 1014   }
++ 1015   .m-drawer ul { list-style: none; }
++ 1016   .m-drawer ul li { margin-bottom: 6px; }
++ 1017   .m-drawer ul li a {
++ 1018     display: block;
++ 1019     color: var(--text-primary);
++ 1020     text-decoration: none;
++ 1021     font-size: 16px;
++ 1022     font-weight: 600;
++ 1023     padding: 12px 0;
++ 1024     border-bottom: 1px solid var(--divider);
++ 1025     transition: color 0.2s;
++ 1026   }
++ 1027   .m-drawer ul li a:hover { color: var(--lego-red); }
++ 1028 
++ 1029   /* ===== TOAST ===== */
++ 1030   .toast {
++ 1031     position: fixed;
++ 1032     bottom: 28px;
++ 1033     left: 50%;
++ 1034     transform: translateX(-50%) translateY(120px);
++ 1035     background: var(--lego-black);
++ 1036     color: white;
++ 1037     padding: 14px 24px;
++ 1038     border-radius: 14px;
++ 1039     font-weight: 600;
++ 1040     font-size: 14px;
++ 1041     z-index: 3000;
++ 1042     box-shadow: 0 8px 32px rgba(0,0,0,0.25);
++ 1043     transition: transform 0.4s cubic-bezier(.4,0,.2,1);
++ 1044     display: flex;
++ 1045     align-items: center;
++ 1046     gap: 8px;
++ 1047     max-width: 90%;
++ 1048     text-align: center;
++ 1049   }
++ 1050   html.dark .toast { background: var(--lego-yellow); color: var(--lego-black); }
++ 1051   .toast.show { transform: translateX(-50%) translateY(0); }
++ 1052 
++ 1053   /* ===== SCROLL REVEAL ===== */
++ 1054   .reveal {
++ 1055     opacity: 0;
++ 1056     transform: translateY(32px);
++ 1057     transition: opacity 0.6s ease-out, transform 0.6s ease-out;
++ 1058   }
++ 1059   .reveal.visible { opacity: 1; transform: translateY(0); }
++ 1060   .reveal-delay-1 { transition-delay: 0.1s; }
++ 1061   .reveal-delay-2 { transition-delay: 0.2s; }
++ 1062   .reveal-delay-3 { transition-delay: 0.3s; }
++ 1063 
++ 1064   /* ===== RESPONSIVE ===== */
++ 1065   @media (max-width: 960px) {
++ 1066     .cat-grid { grid-template-columns: repeat(2, 1fr); }
++ 1067     .feat-grid { grid-template-columns: 1fr; }
++ 1068     .exp-grid { grid-template-columns: repeat(2, 1fr); }
++ 1069     .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
++ 1070     .perks-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
++ 1071     .footer-top { grid-template-columns: repeat(2, 1fr); gap: 32px; }
++ 1072   }
++ 1073 
++ 1074   @media (max-width: 768px) {
++ 1075     .nav-links { display: none; }
++ 1076     .mobile-menu-btn { display: block; }
++ 1077     section { padding: 72px 18px; }
++ 1078     .exp-grid { grid-template-columns: 1fr; }
++ 1079     .news-form { flex-direction: column; }
++ 1080     .footer-top { grid-template-columns: 1fr 1fr; }
++ 1081     .footer-bottom { flex-direction: column; text-align: center; }
++ 1082     .hero-content { padding: 90px 18px 80px; }
++ 1083     .feat-visual { min-height: 300px; }
++ 1084     .cat-thumb { height: 120px; }
++ 1085   }
++ 1086 
++ 1087   @media (max-width: 480px) {
++ 1088     .cat-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
++ 1089     .cat-thumb { height: 100px; }
++ 1090     .brick-sm { width: 20px; height: 12px; }
++ 1091     .brick-sm::after { width: 5px; height: 3px; top: -3px; }
++ 1092     .perks-grid { grid-template-columns: 1fr 1fr; }
++ 1093     .stats-grid { grid-template-columns: 1fr 1fr; }
++ 1094     .footer-top { grid-template-columns: 1fr; gap: 28px; }
++ 1095   }
++ 1096 </style>
++ 1097 </head>
++ 1098 <body>
++ 1099 
++ 1100 <!-- NAVBAR -->
++ 1101 <nav class="navbar" id="navbar">
++ 1102   <div class="nav-inner">
++ 1103     <div class="nav-logo">
++ 1104       <div class="lego-block-logo"><span>LEGO</span></div>
++ 1105       <span class="nav-hk">HK</span>
++ 1106     </div>
++ 1107     <ul class="nav-links">
++ 1108       <li><a href="#categories">產品系列</a></li>
++ 1109       <li><a href="#featured">精選推薦</a></li>
++ 1110       <li><a href="#experiences">體驗專區</a></li>
++ 1111       <li><a href="#newsletter">訂閱消息</a></li>
++ 1112     </ul>
++ 1113     <div style="display:flex;align-items:center;gap:14px;">
++ 1114       <button class="nav-cart" aria-label="購物車"><i class="fas fa-bag-shopping"></i><span class="badge">0</span></button>
++ 1115       <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="打開選單"><i class="fas fa-bars"></i></button>
++ 1116     </div>
++ 1117   </div>
++ 1118 </nav>
++ 1119 
++ 1120 <!-- Mobile Drawer -->
++ 1121 <div class="m-overlay" id="mOverlay"></div>
++ 1122 <div class="m-drawer" id="mDrawer">
++ 1123   <button class="m-drawer-close" id="mDrawerClose" aria-label="關閉選單"><i class="fas fa-xmark"></i></button>
++ 1124   <ul>
++ 1125     <li><a href="#categories" class="m-link">產品系列</a></li>
++ 1126     <li><a href="#featured" class="m-link">精選推薦</a></li>
++ 1127     <li><a href="#experiences" class="m-link">體驗專區</a></li>
++ 1128     <li><a href="#newsletter" class="m-link">訂閱消息</a></li>
++ 1129   </ul>
++ 1130 </div>
++ 1131 
++ 1132 <!-- HERO -->
++ 1133 <section class="hero">
++ 1134   <div class="hero-noise"></div>
++ 1135   <div class="hero-studs"></div>
++ 1136   <div class="hero-shapes">
++ 1137     <div class="h-shape"></div>
++ 1138     <div class="h-shape"></div>
++ 1139     <div class="h-shape"></div>
++ 1140     <div class="h-shape"></div>
++ 1141     <div class="h-shape"></div>
++ 1142     <div class="h-shape"></div>
++ 1143   </div>
++ 1144   <div class="hero-content">
++ 1145     <div class="hero-pill"><span class="dot"></span> 香港網上商店</div>
++ 1146     <h1>砌出你嘅<br><span class="accent">無限世界</span></h1>
++ 1147     <p>歡迎嚟到 LEGO® 香港官方網店！由經典積木到最新主題系列，全部直送到你屋企。每一塊積木，都係一個全新嘅故事。</p>
++ 1148     <div class="hero-actions">
++ 1149       <button class="btn btn-yellow" onclick="scrollTo_('categories')"><i class="fas fa-th-large"></i> 即刻去睇</button>
++ 1150       <button class="btn btn-glass" onclick="scrollTo_('featured')"><i class="fas fa-star"></i> 精選推薦</button>
++ 1151     </div>
++ 1152   </div>
++ 1153   <div class="hero-scroll"><div class="scroll-dot"></div></div>
++ 1154 </section>
++ 1155 
++ 1156 <!-- MARQUEE -->
++ 1157 <div class="marquee-bar">
++ 1158   <div class="marquee-track" id="marqueeTrack"></div>
++ 1159 </div>
++ 1160 
++ 1161 <!-- CATEGORIES -->
++ 1162 <section class="cat-section" id="categories">
++ 1163   <div class="section-inner">
++ 1164     <div class="reveal">
++ 1165       <div class="section-tag"><i class="fas fa-cubes"></i> 產品系列</div>
++ 1166       <h2 class="section-heading">揀啱你嘅主題</h2>
++ 1167       <p class="section-sub">由城市探險到銀河冒險，每個系列都帶你去一個全新嘅世界。網上訂購，送貨上門。</p>
++ 1168     </div>
++ 1169     <div class="cat-grid reveal reveal-delay-1" id="catGrid"></div>
++ 1170   </div>
++ 1171 </section>
++ 1172 
++ 1173 <!-- FEATURED PRODUCT -->
++ 1174 <section class="feat-section" id="featured">
++ 1175   <div class="section-inner">
++ 1176     <div class="feat-grid">
++ 1177       <div class="feat-visual reveal">
++ 1178         <div class="feat-visual-bg"></div>
++ 1179         <div class="skyline-build" id="skylineBuild"></div>
++ 1180       </div>
++ 1181       <div class="feat-info reveal reveal-delay-1">
++ 1182         <div class="feat-tag"><i class="fas fa-fire"></i> 香港限定・網店獨家</div>
++ 1183         <h2 class="section-heading">LEGO® 香港天際線</h2>
++ 1184         <p style="font-size:14px;color:var(--text-secondary);line-height:1.8;margin-bottom:8px;">
++ 1185           用精密積木砌返維多利亞港嘅璀璨夜景，包括中環海濱、ICC 同太平山頂等標誌性建築。香港網店獨家限量發售！
++ 1186         </p>
++ 1187         <div class="feat-price">
++ 1188           <span class="now">HK$1,299</span>
++ 1189           <span class="was">HK$1,599</span>
++ 1190           <span class="save">慳 $300</span>
++ 1191         </div>
++ 1192         <ul class="feat-specs">
++ 1193           <li><i class="fas fa-circle-check"></i> 3,280 塊積木，高度擬真設計</li>
++ 1194           <li><i class="fas fa-circle-check"></i> 內置 LED 燈光系統，夜景超靚</li>
++ 1195           <li><i class="fas fa-circle-check"></i> 隨盒附送限量版人仔一隻</li>
++ 1196           <li><i class="fas fa-circle-check"></i> 免費送貨，最快翌日到</li>
++ 1197         </ul>
++ 1198         <button class="btn btn-red" onclick="addToWishlist()"><i class="fas fa-heart"></i> 加入願望清單</button>
++ 1199       </div>
++ 1200     </div>
++ 1201   </div>
++ 1202 </section>
++ 1203 
++ 1204 <!-- PERKS BAR -->
++ 1205 <div class="perks-bar">
++ 1206   <div class="perks-grid reveal">
++ 1207     <div class="perk-item">
++ 1208       <div class="perk-icon" style="background:rgba(227,0,11,0.08);color:var(--lego-red);">
++ 1209         <i class="fas fa-truck-fast"></i>
++ 1210       </div>
++ 1211       <h4>免費送貨</h4>
++ 1212       <p>滿 HK$599 即享免運費</p>
++ 1213     </div>
++ 1214     <div class="perk-item">
++ 1215       <div class="perk-icon" style="background:rgba(0,109,183,0.08);color:var(--lego-blue);">
++ 1216         <i class="fas fa-rotate-left"></i>
++ 1217       </div>
++ 1218       <h4>30日退換</h4>
++ 1219       <p>唔啱心水可以輕鬆退換</p>
++ 1220     </div>
++ 1221     <div class="perk-item">
++ 1222       <div class="perk-icon" style="background:rgba(0,133,43,0.08);color:var(--lego-green);">
++ 1223         <i class="fas fa-shield-check"></i>
++ 1224       </div>
++ 1225       <h4>正版保證</h4>
++ 1226       <p>100% 官方正貨直送</p>
++ 1227     </div>
++ 1228     <div class="perk-item">
++ 1229       <div class="perk-icon" style="background:rgba(245,128,31,0.08);color:var(--lego-orange);">
++ 1230         <i class="fas fa-credit-card"></i>
++ 1231       </div>
++ 1232       <h4>安全付款</h4>
++ 1233       <p>支援信用卡、PayMe、FPS</p>
++ 1234     </div>
++ 1235   </div>
++ 1236 </div>
++ 1237 
++ 1238 <!-- STATS -->
++ 1239 <section class="stats-section">
++ 1240   <div class="hero-studs"></div>
++ 1241   <div class="stats-grid reveal">
++ 1242     <div>
++ 1243       <div class="stat-val" data-target="91">0</div>
++ 1244       <div class="stat-lbl">年創意歷史</div>
++ 1245     </div>
++ 1246     <div>
++ 1247       <div class="stat-val" data-target="900">0</div>
++ 1248       <div class="stat-lbl">款產品可選</div>
++ 1249     </div>
++ 1250     <div>
++ 1251       <div class="stat-val" data-target="18">0</div>
++ 1252       <div class="stat-lbl">個主題系列</div>
++ 1253     </div>
++ 1254     <div>
++ 1255       <div class="stat-val" data-target="24">0</div>
++ 1256       <div class="stat-lbl">小時網店服務</div>
++ 1257     </div>
++ 1258   </div>
++ 1259 </section>
++ 1260 
++ 1261 <!-- EXPERIENCES -->
++ 1262 <section class="exp-section" id="experiences">
++ 1263   <div class="section-inner">
++ 1264     <div style="text-align:center;" class="reveal">
++ 1265       <div class="section-tag"><i class="fas fa-rocket"></i> 體驗專區</div>
++ 1266       <h2 class="section-heading">唔止係積木咁簡單</h2>
++ 1267       <p class="section-sub center">由網上互動工作坊到會員獨家優惠，LEGO® 帶畀你嘅係一整個創意世界。</p>
++ 1268     </div>
++ 1269     <div class="exp-grid">
++ 1270       <div class="exp-card reveal" style="--accent:var(--lego-red);">
++ 1271         <div class="icon-wrap" style="background:rgba(227,0,11,0.08);color:var(--lego-red);">
++ 1272           <i class="fas fa-laptop"></i>
++ 1273         </div>
++ 1274         <h3>網上工作坊</h3>
++ 1275         <p>每個週末都有免費嘅線上親子拼砌工作坊，專業導師帶你同小朋友一齊創作。留喺屋企都玩得開心！</p>
++ 1276       </div>
++ 1277       <div class="exp-card reveal reveal-delay-1" style="--accent:var(--lego-blue);">
++ 1278         <div class="icon-wrap" style="background:rgba(0,109,183,0.08);color:var(--lego-blue);">
++ 1279           <i class="fas fa-crown"></i>
++ 1280         </div>
++ 1281         <h3>VIP 會員計劃</h3>
++ 1282         <p>加入 LEGO® Insiders，每次消費都有積分回贈、生日禮遇同埋搶先購買新品嘅特權。</p>
++ 1283       </div>
++ 1284       <div class="exp-card reveal reveal-delay-2" style="--accent:var(--lego-orange);">
++ 1285         <div class="icon-wrap" style="background:rgba(245,128,31,0.08);color:var(--lego-orange);">
++ 1286           <i class="fas fa-trophy"></i>
++ 1287         </div>
++ 1288         <h3>線上拼砌比賽</h3>
++ 1289         <p>參加每季嘅線上創意大賽，Share 你嘅作品，贏取豐富獎品同限量版套裝！</p>
++ 1290       </div>
++ 1291     </div>
++ 1292   </div>
++ 1293 </section>
++ 1294 
++ 1295 <!-- PROMO -->
++ 1296 <section class="promo-section">
++ 1297   <div class="hero-studs"></div>
++ 1298   <div class="promo-inner reveal">
++ 1299     <h2>🎉 新會員優惠：首單即享 9 折</h2>
++ 1300     <p>依家登記做 LEGO® Insiders 會員，第一次買嘢即減！仲有積分回贈同獨家優惠等緊你。</p>
++ 1301     <button class="btn btn-red" onclick="showToast('多謝你嘅興趣！即將為你跳轉 🚀')"><i class="fas fa-gift"></i> 立即登記</button>
++ 1302   </div>
++ 1303 </section>
++ 1304 
++ 1305 <!-- NEWSLETTER -->
++ 1306 <section class="news-section" id="newsletter">
++ 1307   <div class="section-inner">
++ 1308     <div class="news-box reveal">
++ 1309       <div class="section-tag"><i class="fas fa-envelope"></i> 訂閱資訊</div>
++ 1310       <h2 class="section-heading">掌握最新消息</h2>
++ 1311       <p class="section-sub center">訂閱我哋嘅電子報，搶先知道新品上架、限時優惠同獨家活動。</p>
++ 1312       <form class="news-form" id="newsForm">
++ 1313         <input type="email" placeholder="輸入你嘅電郵地址" required id="emailInput" >
++ 1314         <button type="submit" class="btn btn-dark">訂閱</button>
++ 1315       </form>
++ 1316     </div>
++ 1317   </div>
++ 1318 </section>
++ 1319 
++ 1320 <!-- FOOTER -->
++ 1321 <footer class="site-footer">
++ 1322   <div class="footer-top">
++ 1323     <div class="footer-brand">
++ 1324       <span class="lego-wordmark-footer">LEGO</span>
++ 1325       <p>LEGO® 香港官方網店——你嘅積木由我哋直送到門口，安全可靠，正版保證。</p>
++ 1326       <div class="footer-socials" style="margin-top:18px;">
++ 1327         <a href="https://www.facebook.com/LEGOHongKong" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
++ 1328         <a href="https://www.instagram.com/lego" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
++ 1329         <a href="https://www.youtube.com/user/LEGO" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
++ 1330       </div>
++ 1331     </div>
++ 1332     <div class="footer-col">
++ 1333       <h5>網上購物</h5>
++ 1334       <ul>
++ 1335         <li><a href="https://www.lego.com/zh-hk/categories/new-sets-and-products">最新產品</a></li>
++ 1336         <li><a href="https://www.lego.com/zh-hk/categories/bestsellers">暢銷排行</a></li>
++ 1337         <li><a href="https://www.lego.com/zh-hk/categories/deals">限時優惠</a></li>
++ 1338         <li><a href="https://www.lego.com/zh-hk/pick-and-build/pick-a-brick">自選散件</a></li>
++ 1339       </ul>
++ 1340     </div>
++ 1341     <div class="footer-col">
++ 1342       <h5>顧客支援</h5>
++ 1343       <ul>
++ 1344         <li><a href="https://www.lego.com/zh-hk/service">聯絡我哋</a></li>
++ 1345         <li><a href="https://www.lego.com/zh-hk/page/delivery">配送資訊</a></li>
++ 1346         <li><a href="https://www.lego.com/zh-hk/service/replacementparts">缺件補寄</a></li>
++ 1347         <li><a href="https://www.lego.com/zh-hk/service/buildinginstructions">拼砌說明書</a></li>
++ 1348       </ul>
++ 1349     </div>
++ 1350     <div class="footer-col">
++ 1351       <h5>關於 LEGO®</h5>
++ 1352       <ul>
++ 1353         <li><a href="https://www.lego.com/zh-hk/aboutus">品牌故事</a></li>
++ 1354         <li><a href="https://www.lego.com/zh-hk/sustainability">可持續發展</a></li>
++ 1355         <li><a href="https://www.lego.com/zh-hk/legal/notices-and-policies">法律聲明</a></li>
++ 1356         <li><a href="https://www.lego.com/zh-hk/legal/privacy-policy">私隱政策</a></li>
++ 1357       </ul>
++ 1358     </div>
++ 1359   </div>
++ 1360   <div class="footer-bottom">
++ 1361     <span>© 2025 The LEGO Group. LEGO® 係 LEGO Group 嘅商標。保留一切權利。</span>
++ 1362     <span>此為粉絲創作頁面，並非 LEGO Group 官方網站。</span>
++ 1363   </div>
++ 1364 </footer>
++ 1365 
++ 1366 <!-- Toast -->
++ 1367 <div class="toast" id="toast"></div>
++ 1368 
++ 1369 <script>
++ 1370 /* ===== Dark Mode ===== */
++ 1371 if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
++ 1372   document.documentElement.classList.add('dark');
++ 1373 }
++ 1374 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
++ 1375   if (e.matches) { document.documentElement.classList.add('dark'); }
++ 1376   else { document.documentElement.classList.remove('dark'); }
++ 1377 });
++ 1378 
++ 1379 /* ===== Navbar scroll ===== */
++ 1380 window.addEventListener('scroll', function() {
++ 1381   document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
++ 1382 });
++ 1383 
++ 1384 /* ===== Mobile Drawer ===== */
++ 1385 var mDrawer = document.getElementById('mDrawer');
++ 1386 var mOverlay = document.getElementById('mOverlay');
++ 1387 function openDrawer() { mDrawer.classList.add('open'); mOverlay.classList.add('active'); }
++ 1388 function closeDrawer() { mDrawer.classList.remove('open'); mOverlay.classList.remove('active'); }
++ 1389 document.getElementById('mobileMenuBtn').addEventListener('click', openDrawer);
++ 1390 document.getElementById('mDrawerClose').addEventListener('click', closeDrawer);
++ 1391 mOverlay.addEventListener('click', closeDrawer);
++ 1392 document.querySelectorAll('.m-link').forEach(function(a) { a.addEventListener('click', closeDrawer); });
++ 1393 
++ 1394 /* ===== Smooth scroll ===== */
++ 1395 function scrollTo_(id) {
++ 1396   var el = document.getElementById(id);
++ 1397   if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
++ 1398 }
++ 1399 
++ 1400 /* ===== Toast ===== */
++ 1401 function showToast(msg) {
++ 1402   var t = document.getElementById('toast');
++ 1403   t.textContent = msg;
++ 1404   t.classList.add('show');
++ 1405   setTimeout(function() { t.classList.remove('show'); }, 3000);
++ 1406 }
++ 1407 
++ 1408 /* ===== Wishlist / Cart ===== */
++ 1409 var cartCount = 0;
++ 1410 function addToWishlist() {
++ 1411   cartCount++;
++ 1412   document.querySelector('.nav-cart .badge').textContent = cartCount;
++ 1413   showToast('已加入願望清單 ❤️');
++ 1414 }
++ 1415 
++ 1416 /* ===== Newsletter ===== */
++ 1417 document.getElementById('newsForm').addEventListener('submit', function(e) {
++ 1418   e.preventDefault();
++ 1419   var email = document.getElementById('emailInput').value;
++ 1420   if (email) {
++ 1421     showToast('訂閱成功！多謝你加入 LEGO® 大家庭 🎉');
++ 1422     document.getElementById('emailInput').value = '';
++ 1423   }
++ 1424 });
++ 1425 
++ 1426 /* ===== Scroll Reveal ===== */
++ 1427 (function() {
++ 1428   var obs = new IntersectionObserver(function(entries) {
++ 1429     entries.forEach(function(entry) {
++ 1430       if (entry.isIntersecting) {
++ 1431         entry.target.classList.add('visible');
++ 1432         obs.unobserve(entry.target);
++ 1433       }
++ 1434     });
++ 1435   }, { threshold: 0.08 });
++ 1436   document.querySelectorAll('.reveal').forEach(function(el) { obs.observe(el); });
++ 1437 })();
++ 1438 
++ 1439 /* ===== Animated Counters ===== */
++ 1440 (function() {
++ 1441   var obs = new IntersectionObserver(function(entries) {
++ 1442     entries.forEach(function(entry) {
++ 1443       if (entry.isIntersecting) {
++ 1444         var el = entry.target;
++ 1445         var target = parseInt(el.getAttribute('data-target'), 10);
++ 1446         var dur = 1800;
++ 1447         var start = null;
++ 1448         function step(ts) {
++ 1449           if (!start) { start = ts; }
++ 1450           var p = Math.min((ts - start) / dur, 1);
++ 1451           var eased = 1 - Math.pow(1 - p, 3);
++ 1452           el.textContent = Math.floor(eased * target) + '+';
++ 1453           if (p < 1) { requestAnimationFrame(step); }
++ 1454         }
++ 1455         requestAnimationFrame(step);
++ 1456         obs.unobserve(el);
++ 1457       }
++ 1458     });
++ 1459   }, { threshold: 0.5 });
++ 1460   document.querySelectorAll('.stat-val').forEach(function(el) { obs.observe(el); });
++ 1461 })();
++ 1462 
++ 1463 /* ===== Marquee ===== */
++ 1464 (function() {
++ 1465   var items = [
++ 1466     '免費送貨滿 $599',
++ 1467     '網店獨家套裝',
++ 1468     '30 日輕鬆退換',
++ 1469     '正版官方授權',
++ 1470     'VIP 會員積分回贈',
++ 1471     '新品每週上架',
++ 1472     '安全付款保障',
++ 1473     '最快翌日送達'
++ 1474   ];
++ 1475   var track = document.getElementById('marqueeTrack');
++ 1476   var html = '';
++ 1477   for (var r = 0 2; r++) {
++ 1478     items.forEach(function(item) {
++ 1479       html += '<span class="marquee-item"><span class="sep"></span>' + item + '</span>';
++ 1480     });
++ 1481   rack.innerHTML = html;
++ 1482 })();
++ 1483 
++ 1484 /* ===== Categories ===== */
++ 1485 (function() {
++ 1486   var cats = [
++ 1487 e: '城市系列', desc: '繁忙都市日常', age: '6+', colors: ['#E3000B','#006DB7',0','#0#E3000B','#006DB7'], bg: 'linear-gradient(135deg,#FFF#FFF0E0)},
++ 1488     { name: '科技系列', desc:, age: '9+', colors: ['#333','#E3000B','#FFD500'#F5801666'], bg: 'linear-gradieg,#F5F5' },
++ 1489     { 星球大戰desc: '銀河傳奇重e: '8+', colors: ['#1A1A55','#888'6','#333inear-gradi(135de8EEF0)' },
++ 1490     { name: '哈利波特™', c: '魔法世界探 '7+', colB4513'FFD500',F37',B4513','#22F37'], bg: 'linadient(1FF8E8,#F5E8' },
++ 1491     {友系列', '友情歡樂分享', alors: ['#E060','#9B59B3498E066A0','#,'#2ECC71'],in(135deg,#FFF0F8,#F0E0F8)' },
++ 1492     { nam 'Cre desc: '', +', s: ['#006DBB','#D500','#E3000B','#006,'1F' bg: ient(135F0,#E0F8E8)' name: '超', desc: '卡', age: '6+'#E300#00852B','#FDB7','#E3000#0085: '-gr5de,#FFE8E0)' ame: 'Icon: '大人: '1', colors:C3E5,'#F58016DB7'C3E50','#FFD500'],'lineaent(135d0F0F8,#E0F0)' }var grid = dgetEled(id');
